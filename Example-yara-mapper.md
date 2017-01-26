@@ -25,9 +25,9 @@
           ├    ├── slimm (slimm binary executable)
           │
           ├── AB_5K_indexed_ref_genomes_yara (indexed reference genomes)
-          ├    ├── AB_5K.1.bt2l
-          ├    ├── AB_5K.2.bt2l  
-          ├    ├── AB_5K.3.bt2l
+          ├    ├── AB_5K.lf.drs
+          ├    ├── AB_5K.lf.drv 
+          ├    ├── AB_5K.rid.concat
           ├    ├── ...
           │
           ├── slimmDB_5K (SLIMM taxonomic database)
