@@ -40,7 +40,14 @@
           ├    ├── SRR1748536_1.fastq
           ├    ├── SRR1748536_2.fastq
 
-1. Use bowtie2 to map the metagenomic reads against reference genomes and produce alignment files.  
+<blockquote class="warning">
+    Bowtie2 version 2.2.0 or higher is required to handle the .bt2l large index files.
+</blockquote>
+<blockquote class="warning">
+    Bowtie2 version 2.3.1 has some formatting problems while trying to output secondary alignments. Use earlier versions until this problem is resolved.
+</blockquote>
+
+1. Use bowtie2 to map the metagenomic reads against reference genomes and produce alignment files.
 
         bowtie2 -x .AB_5K_indexed_ref_genomes_bowtie2/AB_5K \
                 -1 ./mg_reads/SRR1748536_1.fastq  \
@@ -48,7 +55,9 @@
                 -q --no-unal --mm -p 10 -k 60  \
                 -S ./alignment_files/SRR1748536.sam
 
- [recomended] Alternatively we can directly pipe the output to samtools to save it as BAM format. This is even faster than just writing into SAM files since it avoids a lot of IO operations. And SLIMM performs sligtly better on BAM format.  
+        [recomended] Alternatively we can directly pipe the output to samtools to save it as BAM format. 
+        This is even faster than just writing into SAM files since it avoids a lot of IO operations. 
+        And SLIMM performs slightly better with BAM format.  
 
         bowtie2 -x .AB_5K_indexed_ref_genomes_bowtie2/AB_5K \
                 -1 ./mg_reads/SRR1748536_1.fastq \
