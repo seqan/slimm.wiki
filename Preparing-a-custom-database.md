@@ -1,6 +1,6 @@
 ## (THIS PAGE IS UNDER CONSTRUCTION)
 
-One might want to download a custom set of reference genomes and use that for taxonomic profiling using SLIMM. This can be achieved through the preprocessing sub-module of SLIMM. Follow the following steps with examples to get your preferred reference set with a corresponding SLIMM database. Note that this can only prepare a multi-FASTA file containing reference genomes of choice. One might have to index the genomic file according to the read mapper to be used later.
+One might want to download a custom set of reference genomes and use that for taxonomic profiling using SLIMM. This can be achieved through the preprocessing sub-module of SLIMM. Follow the following steps with examples to get your preferred reference set with a corresponding SLIMM database. Note that this can only prepare a multi-FASTA file containing reference genomes of choice. Indexing the genomic file might be required based on the read-mapper to be used later.
 
 1. Clone the SLIMM git repository:
 ```
@@ -14,17 +14,17 @@ One might want to download a custom set of reference genomes and use that for ta
 
 Bellow are some examples on how to use `download_refs.py`:
 
-- e.g. 1 download and prepare an up-to-date database of Archea and Bacteria, a single genome per species (-s option)
+- e.g. 1 To download and prepare an up-to-date database of Archaea and Bacteria, a single genome per species (`-s` option)
 ```
 python download_refs.py -s -wd /Users/dadi/workspace/microbial_references/ -g 'AB'
 python merge_files.py /Users/dadi/workspace/microbial_references/
 ```
-- eg 2 to include the (e.g.) human genome
+- e.g. 2 To include the (e.g.) human genome on top of Archaea and Bacterial genomes:
 ```
 python download_refs.py -s -wd /Users/dadi/workspace/microbial_references/ -g 'AB' -t "9606"
 python merge_files.py /Users/dadi/workspace/microbial_references/
 ```
-- eg 3 download and prepare a database for a specific set of taxonomic ids (170187,1660,176280,272943,869816,210007)
+- e.g. 3 To download and prepare a database for a specific set of taxonomic ids (170187,1660,176280,272943,869816,210007):
 ```
 python download_refs.py -s -wd /Users/dadi/workspace/microbial_references/ -g '' -t 170187,1660,176280,272943,869816,210007
 python merge_files.py /Users/dadi/workspace/microbial_references/
