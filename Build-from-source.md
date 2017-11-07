@@ -6,7 +6,8 @@ In order to build slimm from its source code you need:
 Use the following set of commands to download and compile slimm from source code.
 
 ```
-    git clone git@github.com:seqan/slimm.git slimm-src
+
+    git clone --recursive git@github.com:seqan/slimm.git slimm-src
     mkdir slimm-build
     cd slimm-build
     cmake ../slimm-src
