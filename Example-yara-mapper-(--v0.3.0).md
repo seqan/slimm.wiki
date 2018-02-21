@@ -10,9 +10,9 @@
         wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/AB_5K_indexed_ref_genomes_yara.zip
         unzip AB_5K_indexed_ref_genomes_yara.zip 
 
-1. Download the 5K version of SLIMM database (slimm_db_13K.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_13K.sldb). For example, 
+1. Download the 5K version of SLIMM database (slimm_db_5K.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_5K.sldb). For example, 
 
-        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_13K.sldb
+        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_5K.sldb
 
 1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` . 
 
@@ -29,7 +29,7 @@
           ├    ├── AB_5K.rid.concat
           ├    ├── ...
           │
-          ├── slimm_db_13K.sldb (SLIMM taxonomic database)
+          ├── slimm_db_5K.sldb (SLIMM taxonomic database)
           │
           ├── alignment_files (alignment files will be stored here)
           │
