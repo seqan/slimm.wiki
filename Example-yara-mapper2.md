@@ -1,3 +1,7 @@
+<blockquote class="warning">
+    This tutorial works with slimm version 0.3.0 or higher. For earlier versions use <a href="../Example-yara---old">the old tutorial</a> instead.
+</blockquote>
+
 1. Make a clean working directory and download and extract the SLIMM executable inside it. For example (on a Mac),  
  
         mkdir ~/slimm_tutorial
