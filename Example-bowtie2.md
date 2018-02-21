@@ -1,5 +1,5 @@
 <blockquote class="warning">
-    This tutorial works with slimm version 0.3.0 and higher. For earlier versions use [this](Example-bowtie2---old) instead.
+    This tutorial works with slimm version 0.3.0 or higher. For earlier versions use [this](Example-bowtie2---old) instead.
 </blockquote>
 
 1. Make a clean working directory and download and extract the SLIMM executable inside it. For example (on a Mac),  
