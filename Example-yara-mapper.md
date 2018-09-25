@@ -2,7 +2,7 @@
     This tutorial works with slimm version 0.3.0 or higher. For earlier versions use <a href="Example-yara-mapper---old">the old tutorial</a> instead.
 </blockquote>
 
-1. Install slimm using your method of choice. We recommed conda. `conda install -c bioconda slimm`
+1. Install slimm using your method of choice. We recommend conda. `conda install -c bioconda slimm`
  
     Other choices are:
     - Download pre-compiled [Binaries](https://github.com/seqan/slimm/releases/latest) or 
@@ -18,15 +18,14 @@
         wget https://ftp.mi.fu-berlin.de/pub/dadi/slimm/V_genomes_indices_20180924_yara.zip
         unzip V_genomes_indices_20180924_yara.zip 
 
-1. Download the coresponding SLIMM database (slimm_db_20180924.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_20180924.sldb). _The same SLIMM database can be used for other groups such as Archea Bacteria Fungi and Viral as well as their combinations._ 
+1. Download the corresponding SLIMM database (slimm_db_20180924.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_20180924.sldb). _The same SLIMM database can be used for other groups such as Archea Bacteria Fungi and Viral as well as their combinations._ 
 
         wget https://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_20180924.sldb
 
-1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` . 
+1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` . _If you don't have one yet, you may download [SRR1057982](https://ftp.mi.fu-berlin.de/pub/dadi/slimm/SRR1057982.fastq.gz) and use it._
+Now you should have the following folder/directory structure in your working directory:
 
- Now you should have the following folder/directory structure in your working directory:
-
-        Working Directory
+          Working Directory
           │
           ├── V_genomes_indices_20180924_yara (indexed reference genomes)
           ├    ├── V_genomes.lf.drs
@@ -54,13 +53,13 @@
 
 1. Run SLIMM on the output of the read mapper (SAM/BAM files)
   
-        ./bin/slimm -w 1000 -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
+        slimm -w 1000 -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
 
-  you will find a taxonomic profile of your sample under the directory slimm_reports/ with the name `SRR1748536_profile.tsv`. The file contains multi-level taxonomic profile of the sample that SLIMM reported. The first column indicates the taxonomic rank for easy filtering.
+  You will find a taxonomic profile of your sample under the directory slimm_reports/ with the name `SRR1748536_profile.tsv`. The file contains a multi-level taxonomic profile of the sample that SLIMM reported. The first column indicates the taxonomic rank for easy filtering.
 
   You can also tell SLIMM to report only a single rank using `-r` parameter. For example,
 
-        ./bin/slimm -w 1000 -r species -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
+        slimm -w 1000 -r species -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
 
   Would generate species level report only.
 
