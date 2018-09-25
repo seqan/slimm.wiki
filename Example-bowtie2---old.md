@@ -5,7 +5,7 @@
         wget https://github.com/seqan/slimm/releases/download/v0.2/slimm-0.2-Mac-x86_64.zip
         unzip slimm-0.2-Mac-x86_64.zip
 
-1. Download and extract the 5K version bowtie2 index (V_genomes_indices_20180924_bowtie.zip) from [here](ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This botwtie index contains reference genome database of different viral species._
+1. Download and extract the 5K version bowtie2 index (V_genomes_indices_20180924_bowtie.zip) from [here](ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This bowtie index contains reference genome database of different viral species._
 
         wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/V_genomes_indices_20180924_bowtie.zip
         unzip V_genomes_indices_20180924_bowtie.zip
