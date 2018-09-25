@@ -45,7 +45,7 @@ Now you should have the following folder/directory structure in your working dir
 
 1. Use yara-mapper to map the metagenomic reads against reference genomes and produce alignment files.  
 
-        yara_mapper -v -t 30 -s 2 -sa record 
+        yara_mapper -v -t 30 -s 2 -sa record \
                 -o ./alignment_files/SRR1748536.bam \
                 .V_genomes_indices_20180924_yara/V_genomes \
                 ./mg_reads/SRR1748536_1.fastq \
@@ -53,13 +53,19 @@ Now you should have the following folder/directory structure in your working dir
 
 1. Run SLIMM on the output of the read mapper (SAM/BAM files)
   
-        slimm -w 1000 -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
+        slimm -w 1000 \
+              -o slimm_reports/ \
+               slimm_db_20180924.sldb \
+               alignment_files/SRR1748536.bam
 
   You will find a taxonomic profile of your sample under the directory slimm_reports/ with the name `SRR1748536_profile.tsv`. The file contains a multi-level taxonomic profile of the sample that SLIMM reported. The first column indicates the taxonomic rank for easy filtering.
 
   You can also tell SLIMM to report only a single rank using `-r` parameter. For example,
 
-        slimm -w 1000 -r species -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
+        slimm -w 1000 -r species \
+              -o slimm_reports/ \
+               slimm_db_20180924.sldb \
+               alignment_files/SRR1748536.bam
 
   Would generate species level report only.
 
