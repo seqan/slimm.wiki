@@ -2,21 +2,25 @@
     This tutorial works with slimm version 0.3.0 or higher. For earlier versions use <a href="Example-yara-mapper---old">the old tutorial</a> instead.
 </blockquote>
 
-1. Make a clean working directory and download and extract the SLIMM executable inside it. For example (on a Mac),  
+1. Install slimm using your method of choice. We recommed conda. `conda install -c bioconda slimm`
  
+    Other choices are:
+    - Download pre-compiled [Binaries](https://github.com/seqan/slimm/releases/latest) or 
+    - [Build from source](Build-from-source).
+
+1. Create a fresh directory called _slimm_tutorial_
+
         mkdir ~/slimm_tutorial
         cd ~/slimm_tutorial
-        wget https://github.com/seqan/slimm/releases/download/v0.3.0/slimm-0.3.0-Mac-x86_64.zip
-        unzip slimm-0.3.0-Mac-x86_64.zip
     
-1. Download and extract the 5K version yara index (AB_5K_indexed_ref_genomes_yara.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This yara index contains reference genome database of 4538 complete bacterial and archaeal genomes that spans around 2500 different species._
+1. Download and extract the viruses only version yara index (V_genomes_indices_20180924_yara.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This yara index contains reference genome database of different viral species._
 
-        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/AB_5K_indexed_ref_genomes_yara.zip
-        unzip AB_5K_indexed_ref_genomes_yara.zip 
+        wget https://ftp.mi.fu-berlin.de/pub/dadi/slimm/V_genomes_indices_20180924_yara.zip
+        unzip V_genomes_indices_20180924_yara.zip 
 
-1. Download the 5K version of SLIMM database (slimm_db_5K.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_5K.sldb). For example, 
+1. Download the coresponding SLIMM database (slimm_db_20180924.sldb) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_20180924.sldb). _The same SLIMM database can be used for other groups such as Archea Bacteria Fungi and Viral as well as their combinations._ 
 
-        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_5K.sldb
+        wget https://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimm_db_20180924.sldb
 
 1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` . 
 
@@ -24,16 +28,13 @@
 
         Working Directory
           │
-          ├── bin
-          ├    ├── slimm (slimm binary executable)
-          │
-          ├── AB_5K_indexed_ref_genomes_yara (indexed reference genomes)
-          ├    ├── AB_5K.lf.drs
-          ├    ├── AB_5K.lf.drv 
-          ├    ├── AB_5K.rid.concat
+          ├── V_genomes_indices_20180924_yara (indexed reference genomes)
+          ├    ├── V_genomes.lf.drs
+          ├    ├── V_genomes.lf.drv 
+          ├    ├── V_genomes.rid.concat
           ├    ├── ...
           │
-          ├── slimm_db_5K.sldb (SLIMM taxonomic database)
+          ├── slimm_db_20180924.sldb (SLIMM taxonomic database)
           │
           ├── alignment_files (alignment files will be stored here)
           │
@@ -47,19 +48,19 @@
 
         yara_mapper -v -t 30 -s 2 -sa record 
                 -o ./alignment_files/SRR1748536.bam \
-                .AB_5K_indexed_ref_genomes_yara/AB_5K \
+                .V_genomes_indices_20180924_yara/V_genomes \
                 ./mg_reads/SRR1748536_1.fastq \
                 ./mg_reads/SRR1748536_2.fastq \
 
 1. Run SLIMM on the output of the read mapper (SAM/BAM files)
   
-        ./bin/slimm -w 1000 -o slimm_reports/ slimm_db_5K.sldb ./alignment_files/SRR1748536.bam
+        ./bin/slimm -w 1000 -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
 
   you will find a taxonomic profile of your sample under the directory slimm_reports/ with the name `SRR1748536_profile.tsv`. The file contains multi-level taxonomic profile of the sample that SLIMM reported. The first column indicates the taxonomic rank for easy filtering.
 
   You can also tell SLIMM to report only a single rank using `-r` parameter. For example,
 
-        ./bin/slimm -w 1000 -r species -o slimm_reports/ slimm_db_5K.sldb ./alignment_files/SRR1748536.bam
+        ./bin/slimm -w 1000 -r species -o slimm_reports/ slimm_db_20180924.sldb ./alignment_files/SRR1748536.bam
 
   Would generate species level report only.
 
