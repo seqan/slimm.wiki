@@ -1,21 +1,21 @@
-1. Make a clean working directory and download and extract the SLIMM executable inside it. For example (on a Mac),  
- 
+1. Make a clean working directory and download and extract the SLIMM executable inside it. For example (on a Mac),
+
         mkdir ~/slimm_tutorial
         cd ~/slimm_tutorial
         wget https://github.com/seqan/slimm/releases/download/v0.2/slimm-0.2-Mac-x86_64.zip
         unzip slimm-0.2-Mac-x86_64.zip
-    
-1. Download and extract the 5K version yara index (AB_5K_indexed_ref_genomes_yara.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). This yara index contains reference genome database of 4538 complete bacterial and archaeal genomes that spans around 2500 different species. For example,  
 
-        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/AB_5K_indexed_ref_genomes_yara.zip
-        unzip AB_5K_indexed_ref_genomes_yara.zip 
+1. Download and extract the 5K version yara index (V_genomes_indices_20180924_yara.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). This yara index contains reference genome database of 4538 complete bacterial and archaeal genomes that spans around 2500 different species. For example,
 
-1. Download and extract the 5K version of SLIMM database (slimmDB_5K.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). For example, 
+        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/V_genomes_indices_20180924_yara.zip
+        unzip V_genomes_indices_20180924_yara.zip
 
-        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/slimmDB_5K.zip
+1. Download and extract the 5K version of SLIMM database (slimmDB_5K.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). For example,
+
+        wget http://ftp.mi.fu-berlin.de/pub/dadi/slimm/archive/slimmDB_5K.zip
         unzip slimmDB_5K.zip
 
-1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` . 
+1. Create two new directories with the name `alignment_files` `slimm_reports` and place your metagenomic sequencing reads under a directory named `mg_reads` .
 
  Now you should have the following folder/directory structure in your working directory:
 
@@ -24,10 +24,10 @@
           ├── bin
           ├    ├── slimm (slimm binary executable)
           │
-          ├── AB_5K_indexed_ref_genomes_yara (indexed reference genomes)
-          ├    ├── AB_5K.lf.drs
-          ├    ├── AB_5K.lf.drv 
-          ├    ├── AB_5K.rid.concat
+          ├── V_genomes_indices_20180924_yara (indexed reference genomes)
+          ├    ├── V_genomes.lf.drs
+          ├    ├── V_genomes.lf.drv
+          ├    ├── V_genomes.rid.concat
           ├    ├── ...
           │
           ├── slimmDB_5K (SLIMM taxonomic database)
@@ -36,20 +36,20 @@
           │
           ├── slimm_reports (slimm taxonomic reports will be stored here)
           │
-          ├── mg_reads (metagenomic sequencing reads) 
+          ├── mg_reads (metagenomic sequencing reads)
           ├    ├── SRR1748536_1.fastq
           ├    ├── SRR1748536_2.fastq
 
-1. Use yara-mapper to map the metagenomic reads against reference genomes and produce alignment files.  
+1. Use yara-mapper to map the metagenomic reads against reference genomes and produce alignment files.
 
-        yara_mapper -v -t 30 -s 2 -sa record 
+        yara_mapper -v -t 30 -s 2 -sa record
                 -o ./alignment_files/SRR1748536.bam \
-                .AB_5K_indexed_ref_genomes_yara/AB_5K \
+                .V_genomes_indices_20180924_yara/V_genomes \
                 ./mg_reads/SRR1748536_1.fastq \
                 ./mg_reads/SRR1748536_2.fastq \
 
 1. Run SLIMM on the output of the read mapper (SAM/BAM files)
-  
+
         slimm -m ./slimmDB_5K  -o slimm_reports/ ./alignment_files/SRR1748536.bam
 
   you will find multiple reports under the directory slimm_reports for each level of taxonomy (species-superkingdom) named as `SRR1748536_[rank]_reported.tsv` contains the `rank` level taxonomic profile of the sample that SLIMM reported.
