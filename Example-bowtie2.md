@@ -1,5 +1,5 @@
 <blockquote class="warning">
-    This tutorial works with slimm version 0.3.0 or higher. For earlier versions use <a href="Example--bowtie2-mapper---old">the old tutorial</a> instead.
+    This tutorial works with slimm version 0.3.0 or higher. For earlier versions use <a href="Example-bowtie2-mapper---old">the old tutorial</a> instead.
 </blockquote>
 
 1. Install slimm using your method of choice. We recommend conda. `conda install -c bioconda slimm`
