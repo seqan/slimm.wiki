@@ -13,7 +13,7 @@
         mkdir ~/slimm_tutorial
         cd ~/slimm_tutorial
 
-1. Download and extract the viruses only version bowtie index (V_genomes_indices_20180924_botwtie.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This botwtie index contains reference genome database of different viral species._
+1. Download and extract the viruses only version bowtie index (V_genomes_indices_20180924_botwtie.zip) from [here](http://ftp.mi.fu-berlin.de/pub/dadi/slimm/). _This bowtie index contains reference genome database of different viral species._
 
         wget https://ftp.mi.fu-berlin.de/pub/dadi/slimm/V_genomes_indices_20180924_bowtie.zip
         unzip V_genomes_indices_20180924_botwtie.zip
