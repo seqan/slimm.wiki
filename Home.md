@@ -19,7 +19,7 @@ In order to successfully run **SLIMM** follow the following steps:
 
 1. Now you can run SLIMM on the SAM/BAM file you obtained from step 2. For example, 
 
-        ./bin/slimm -w 1000 -o slimm_reports/ slimm_db_5K.sldb MG_0001.bam . 
+        ./bin/slimm -w 1000 -o slimm_reports/ slimm_db_20180924.sldb MG_0001.bam 
 
 The resulting taxonomic profile will be stored in the same directory as the input SAM/BAM file. For more options, you can run slimm with `-h` option.
 
